@@ -12,17 +12,17 @@ import base64, datetime, json, os, re, sys, urllib.request
 # ---------------------------------------------------------------- SETTINGS
 NAME = "CRISH"
 HANDLE = "HYCRISH"
-ROLE = ["DEVELOPER", "& HACKER"]
-TOP_RIGHT = "PHD IN EVERYTHING"
-TAGLINE = "building cool stuff"
-TICKER = ["Developer", "Coder", "Ethical Hacker", "Cyber", "AI", "Building Cool Stuff"]
-STACK = ["Flutter", "React", "TypeScript", "JavaScript", "Python", "Node.js", "Firebase", "Git"]
+ROLE = ["DEVELOPER &", "SYSTEM DESIGNER"]
+TOP_RIGHT = "PHd IN EVERYTHING"
+TAGLINE = "Building cool stuff"
+TICKER = ["Developer", "System Designer", "Python Tools", "Web Dev", "AI", "Building Cool Stuff"]
+STACK = ["Python", "Node.js", "Web Dev", "C / C++", "JavaScript", "Git", "Flutter", "Firebase"]
 ABOUT = [
     "Hi, I'm Crish.",
-    "Developer and coder, and a bit of an ethical hacker.",
-    "Into cyber security, AI and everything around them.",
-    "Building cool stuff.",
-    "PhD in everything.",
+    "I'm a developer and system designer.",
+    "Python tools expert.",
+    "Into AI and cyber security.",
+    "Building cool stuff, PhD in everything.",
 ]
 BG, PANEL, LINE = "#0e0e0f", "#171718", "#2b2b2e"
 INK, MUTE, ACC = "#f4f4ee", "#8d8d88", "#ff2d3d"
@@ -116,7 +116,7 @@ def header():
     b += f'<g id="run">{run}</g>' + "".join(f'<use href="#run" x="{x*i:.1f}"/>' for i in range(1, copies))
     b += "</g></g></g>"
     css = f".tick{{animation:tick {x/55:.1f}s linear infinite}}@keyframes tick{{to{{transform:translateX(-{x:.1f}px)}}}}"
-    return svg(H, f"Hi, I'm {NAME.title()}, developer and ethical hacker", b, css, defs)
+    return svg(H, f"Hi, I'm {NAME.title()}, developer and system designer", b, css, defs)
 
 def about():
     H = 112 + len(ABOUT) * 36
@@ -134,9 +134,12 @@ def stack():
     for i, name in enumerate(STACK):
         x = i * (tile + gap)
         # one ink colour for every logo keeps the theme together
-        icon = re.sub(r'(fill|stroke)="(?!none)[^"]*"', rf'\1="{INK}"', ICONS.get(name, ""))
+        icon = re.sub(r'(fill|stroke)="(?!none)[^"]*"', rf'\1="{INK}"', ICONS.get({"Web Dev": "HTML5"}.get(name, name), ""))
         run += f'<rect x="{x}" y="96" width="{tile}" height="108" rx="14" fill="{PANEL}" stroke="{LINE}"/>'
-        run += f'<g transform="translate({x+tile/2-21} 114) scale(1.75)" fill="{INK}">{icon}</g>'
+        if name == "C / C++":
+            run += big("C/C++", x + (tile - big_width("C/C++", 36, 1)) / 2, 153, 36, track=1)
+        else:
+            run += f'<g transform="translate({x+tile/2-21} 114) scale(1.75)" fill="{INK}">{icon}</g>'
         run += mono(name, x + tile / 2, 188, 12, MUTE, "middle")
     length = len(STACK) * (tile + gap)
     copies = W // length + 2
@@ -258,14 +261,20 @@ def frame_snake():
     f = path("assets", "snake-red.svg")
     if not os.path.exists(f): return
     s = open(f).read()
-    s = s.replace("#1a0a0c", "#222225").replace("--ce:1a0a0c", "--ce:222225").replace("--c0:1a0a0c", "--c0:222225")
+    if 'data-card="snake"' in s: return
     # the snake action writes hex colours without "#", which browsers paint as black
     s = re.sub(r"(--c\w*:)([0-9a-fA-F]{6})(?=[;}])", r"\1#\2", s)
+    # profile colours: red blocks on dark tiles, off-white snake
+    for var, colour in (("cs", INK), ("ce", "#222225"), ("c0", "#222225"), ("c1", "#6e1620"),
+                        ("c2", "#b3202c"), ("c3", ACC), ("c4", "#ff7a84")):
+        s = re.sub(rf"--{var}:#?[0-9a-fA-F]+", f"--{var}:{colour}", s)
     s = re.sub(r'<rect data-frame="1"[^>]*/>', "", s)
-    m = re.search(r'viewBox="(-?\d+) (-?\d+) (\d+) (\d+)"', s)
-    x, y, w, h = m.groups()
-    rect = f'<rect data-frame="1" x="{x}" y="{y}" width="{w}" height="{h}" rx="22" style="fill:{BG}"/>'
-    s = s.replace("</style>", "</style>" + rect, 1)
+    top, h = -120, 280
+    card = (f'<g data-card="snake"><rect x="-16" y="{top}" width="{W}" height="{h}" rx="22" style="fill:{BG}"/>'
+            f'<g transform="translate(-16 {top})" style="font-family:{MONO}">{heading("SNAKE", "./eat-commits.sh")}</g></g>')
+    s = re.sub(r'viewBox="[^"]*"', f'viewBox="-16 {top} {W} {h}"', s, count=1)
+    s = re.sub(r'(<svg[^>]*?) height="\d+"', rf'\1 height="{h}"', s, count=1)
+    s = s.replace("</style>", "</style>" + card, 1)
     open(f, "w").write(s)
 
 # ---------------------------------------------------------------- data
