@@ -4,7 +4,7 @@
 
 <img src="assets/stack.svg" width="100%" alt="Stack" />
 
-<a href="https://github.com/crishBit?tab=repositories"><img src="assets/projects.svg" width="100%" alt="Projects" /></a>
+<a href="https://github.com/hycrish?tab=repositories"><img src="assets/projects.svg" width="100%" alt="Projects" /></a>
 
 <img src="assets/city.svg" width="100%" alt="My contribution city" />
 

@@ -11,7 +11,7 @@ import base64, datetime, json, os, re, sys, urllib.request
 
 # ---------------------------------------------------------------- SETTINGS
 NAME = "CRISH"
-HANDLE = "CRISHBIT"
+HANDLE = "HYCRISH"
 ROLE = ["DEVELOPER", "& HACKER"]
 TOP_RIGHT = "PHD IN EVERYTHING"
 TAGLINE = "building cool stuff"
