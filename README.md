@@ -1,21 +1,16 @@
-<img src="assets/header.svg" width="100%" alt="CRISH" />
+<img src="assets/header.svg" width="100%" alt="Hi, I'm Crish, app developer" />
 
-<img src="assets/about.svg" width="100%" alt="about" />
+<img src="assets/about.svg" width="100%" alt="About" />
 
-<img src="assets/stack.svg" width="100%" alt="stack" />
+<img src="assets/stack.svg" width="100%" alt="Stack" />
 
-<img src="assets/stats.svg" width="100%" alt="stats" />
+<a href="https://github.com/crishBit?tab=repositories"><img src="assets/projects.svg" width="100%" alt="Projects" /></a>
 
-<img src="assets/streak.svg" width="100%" alt="streak" />
+<img src="assets/city.svg" width="100%" alt="My contribution city" />
 
-<img src="assets/projects.svg" width="100%" alt="projects" />
+<img src="assets/snake-red.svg" width="100%" alt="Contribution snake" />
 
-<img src="assets/snake-red.svg" width="100%" alt="snake" />
-
-<div align="center">
-
-<a href="mailto:shoutingu@gmail.com"><img src="https://img.shields.io/badge/mail-shoutingu%40gmail.com-FF2D3D?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0A0506" /></a>
-<a href="https://x.com/hycrish"><img src="https://img.shields.io/badge/x-%40hycrish-FF2D3D?style=for-the-badge&logo=x&logoColor=white&labelColor=0A0506" /></a>
-<a href="https://github.com/crishBit"><img src="https://img.shields.io/badge/github-crishBit-FF2D3D?style=for-the-badge&logo=github&logoColor=white&labelColor=0A0506" /></a>
-
-</div>
+<p align="center">
+<a href="mailto:shoutingu@gmail.com"><img src="assets/mail.svg" width="49%" alt="Email me" /></a>
+<a href="https://x.com/hycrish"><img src="assets/x.svg" width="49%" alt="Follow me on X" /></a>
+</p>
