@@ -12,16 +12,17 @@ import base64, datetime, json, os, re, sys, urllib.request
 # ---------------------------------------------------------------- SETTINGS
 NAME = "CRISH"
 HANDLE = "CRISHBIT"
-ROLE = ["APP", "DEVELOPER"]
-TOP_RIGHT = "B.TECH  /  1ST YEAR"
-TAGLINE = "freelance app developer - open for projects"
+ROLE = ["DEVELOPER", "& HACKER"]
+TOP_RIGHT = "PHD IN EVERYTHING"
+TAGLINE = "building cool stuff"
+TICKER = ["Developer", "Coder", "Ethical Hacker", "Cyber", "AI", "Building Cool Stuff"]
 STACK = ["Flutter", "React", "TypeScript", "JavaScript", "Python", "Node.js", "Firebase", "Git"]
-ABOUT = [  # (hash, text) - newest first
-    ("9a3f1c2", "building a fitness tracker app for my first client"),
-    ("7be21d0", "building a small GPT from scratch in PyTorch"),
-    ("5c44a9e", "B.Tech, 1st year"),
-    ("31d08fb", "started freelancing"),
-    ("0000001", "init: hello world, i'm crish"),
+ABOUT = [
+    "Hi, I'm Crish.",
+    "Developer and coder, and a bit of an ethical hacker.",
+    "Into cyber security, AI and everything around them.",
+    "Building cool stuff.",
+    "PhD in everything.",
 ]
 BG, PANEL, LINE = "#0e0e0f", "#171718", "#2b2b2e"
 INK, MUTE, ACC = "#f4f4ee", "#8d8d88", "#ff2d3d"
@@ -103,7 +104,7 @@ def header():
     # the cursor is part of the text, so it follows it whatever monospace font the device has
     b += f'<g {up(8)}><text x="40" y="424" font-size="13" fill="{MUTE}">&gt; {esc(TAGLINE)}<tspan class="cur" fill="{ACC}"> \u2588</tspan></text></g>'
     # ticker: two identical runs, slid left by exactly one run, so the loop has no seam
-    words = [s.upper() for s in STACK]
+    words = [s.upper() for s in TICKER]
     run, x = "", 0
     for w in words:
         run += big(w, x, 0, 25, BG, 1)
@@ -115,35 +116,39 @@ def header():
     b += f'<g id="run">{run}</g>' + "".join(f'<use href="#run" x="{x*i:.1f}"/>' for i in range(1, copies))
     b += "</g></g></g>"
     css = f".tick{{animation:tick {x/55:.1f}s linear infinite}}@keyframes tick{{to{{transform:translateX(-{x:.1f}px)}}}}"
-    return svg(H, f"Hi, I'm {NAME.title()}, app developer", b, css, defs)
+    return svg(H, f"Hi, I'm {NAME.title()}, developer and ethical hacker", b, css, defs)
 
 def about():
-    H = 112 + len(ABOUT) * 38
-    b = heading("ABOUT", "git log --oneline")
-    b += f'<rect x="47" y="108" width="2" height="{(len(ABOUT)-1)*38}" fill="{LINE}"/>'
-    for i, (h, text) in enumerate(ABOUT):
-        y = 108 + i * 38
-        b += f'<g {up(i+1)}><rect x="42" y="{y-6}" width="12" height="12" fill="{ACC if i == 0 else BG}" stroke="{ACC}" stroke-width="2"/>'
-        b += mono(h, 72, y + 5, 14, ACC)
-        x = 150
-        if i == 0:
-            b += mono("(HEAD)", x, y + 5, 14, MUTE); x += 66
-        b += mono(text, x, y + 5, 14, INK) + "</g>"
-    return svg(H, "About: " + ", ".join(t for _, t in ABOUT), b)
+    H = 112 + len(ABOUT) * 36
+    b = heading("ABOUT", "whoami")
+    for i, text in enumerate(ABOUT):
+        y = 112 + i * 36
+        b += f'<g {up(i+1)}><rect x="42" y="{y-10}" width="9" height="9" fill="{ACC}"/>'
+        b += mono(text, 68, y, 15, INK) + "</g>"
+    return svg(H, "About: " + " ".join(ABOUT), b)
 
 def stack():
-    H, tile, gap = 226, 93, 8
-    b = heading("STACK", "ls ~/stack", f"{len(STACK)} tools")
-    x0 = (W - (len(STACK) * tile + (len(STACK) - 1) * gap)) / 2
+    """A strip of tool tiles that keeps sliding, with no seam."""
+    H, tile, gap = 232, 138, 12
+    run = ""
     for i, name in enumerate(STACK):
-        x = x0 + i * (tile + gap)
-        icon = ICONS.get(name, "")
-        b += f'<g {up(i+1)}><rect x="{x:.1f}" y="94" width="{tile}" height="104" rx="12" fill="{PANEL}" stroke="{LINE}"/>'
+        x = i * (tile + gap)
         # one ink colour for every logo keeps the theme together
-        icon = re.sub(r'(fill|stroke)="(?!none)[^"]*"', rf'\1="{INK}"', icon)
-        b += f'<g transform="translate({x+tile/2-19:.1f} 114) scale(1.58)" fill="{INK}">{icon}</g>'
-        b += mono(name, f"{x+tile/2:.1f}", 180, 11, MUTE, "middle") + "</g>"
-    return svg(H, "Stack: " + ", ".join(STACK), b)
+        icon = re.sub(r'(fill|stroke)="(?!none)[^"]*"', rf'\1="{INK}"', ICONS.get(name, ""))
+        run += f'<rect x="{x}" y="96" width="{tile}" height="108" rx="14" fill="{PANEL}" stroke="{LINE}"/>'
+        run += f'<g transform="translate({x+tile/2-21} 114) scale(1.75)" fill="{INK}">{icon}</g>'
+        run += mono(name, x + tile / 2, 188, 12, MUTE, "middle")
+    length = len(STACK) * (tile + gap)
+    copies = W // length + 2
+    moving = f'<g id="tools">{run}</g>' + "".join(f'<use href="#tools" x="{length*i}"/>' for i in range(1, copies))
+    defs = (f'<linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>'
+            f'<linearGradient id="fr" x1="0" x2="1"><stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}"/></linearGradient>'
+            f'<clipPath id="win"><rect x="14" y="90" width="{W-28}" height="124"/></clipPath>')
+    b = heading("STACK I USE", "ls ~/stack", f"{len(STACK)} tools")
+    b += f'<g clip-path="url(#win)"><g class="strip">{moving}</g></g>'
+    b += f'<rect x="14" y="90" width="80" height="124" fill="url(#fl)"/><rect x="{W-94}" y="90" width="80" height="124" fill="url(#fr)"/>'
+    css = f".strip{{animation:strip {length/45:.1f}s linear infinite}}@keyframes strip{{to{{transform:translateX(-{length}px)}}}}"
+    return svg(H, "Stack: " + ", ".join(STACK), b, css, defs)
 
 def wrap(s, width, lines):
     out, cur = [], ""
@@ -166,9 +171,9 @@ def projects(repos):
     b = heading("PROJECTS", "./projects.sh --all", f"{len(repos)} projects" if repos else "")
     if not repos:
         b += f'<rect x="40" y="94" width="800" height="172" rx="14" fill="{PANEL}" stroke="{LINE}"/>'
-        b += mono("> syncing repositories", W/2 - 6, 176, 16, INK, "middle")
+        b += mono("> more projects soon", W/2 - 6, 176, 16, INK, "middle")
         b += f'<rect class="cur" x="{W/2+100}" y="163" width="9" height="17" fill="{ACC}"/>'
-        b += mono("this card fills in after the first workflow run", W/2, 206, 12, MUTE, "middle")
+        b += mono("new builds are on the way", W/2, 206, 12, MUTE, "middle")
     for i, r in enumerate(repos):
         x, y = 40 + (i % 2) * 406, 94 + (i // 2) * 196
         b += f'<g {up(i+1)}><rect x="{x}" y="{y}" width="394" height="182" rx="14" fill="{PANEL}" stroke="{LINE}"/>'
@@ -218,12 +223,13 @@ def city(cells, total, best, busiest):
             continue
         w, d = a - 1, c - .5
         weeks.setdefault(wk, []).append(
+            f'<g class="rise" style="transform-origin:{x}px {y+d}px;animation-delay:{wk*0.035:.2f}s">'
             f'<path d="M{x-w} {y+d-h}l{w} {d}v{h}l{-w} {-d}Z" fill="{left[lvl]}"/>'
             f'<path d="M{x} {y+2*d-h}l{w} {-d}v{h}l{-w} {d}Z" fill="{right[lvl]}"/>'
-            f'<path d="M{x} {y-h}l{w} {d}l{-w} {d}l{-w} {-d}Z" fill="{tops[lvl]}"/>')
+            f'<path d="M{x} {y-h}l{w} {d}l{-w} {d}l{-w} {-d}Z" fill="{tops[lvl]}"/></g>')
     b = f'<path d="{"".join(flat)}" fill="#222225"/>'
-    for i, wk in enumerate(sorted(weeks)):
-        b += f'<g class="up" style="animation-delay:{wk*0.018:.2f}s">' + "".join(weeks[wk]) + "</g>"
+    for wk in sorted(weeks):
+        b += "".join(weeks[wk])
     active = sum(1 for cell in cells if cell[2])
     b += mono("CONTRIBUTION CITY", W - 40, 52, 12, ACC, "end", 3)
     b += big(f"{total:,}", W - 40, 122, 64, anchor="end")
@@ -234,7 +240,10 @@ def city(cells, total, best, busiest):
     b += f'<rect x="40" y="372" width="14" height="14" fill="{ACC}"/>'
     b += big("THE CITY", 40, 440, 46, track=1) + big("I BUILT", 40, 494, 46, track=1, stroke=INK)
     b += mono("every building is a day", 40, 516, 11, MUTE)
-    return svg(H, f"{total} contributions in the last year, drawn as a 3D city", b)
+    css = (".rise{animation:rise 10s cubic-bezier(.2,.8,.2,1) infinite both}"
+           "@keyframes rise{0%{transform:scaleY(0);opacity:0}1%{opacity:1}18%,92%{transform:scaleY(1);opacity:1}"
+           "99%,100%{transform:scaleY(0);opacity:0}}")
+    return svg(H, f"{total} contributions in the last year, drawn as a 3D city", b, css)
 
 def contact(kicker, label, width=434):
     """Half-width footer button."""
@@ -305,8 +314,8 @@ def main():
     repos, town = snapshot() if "--snapshot" in sys.argv else live(sys.argv[1])
     write("header.svg", header()); write("about.svg", about()); write("stack.svg", stack())
     write("projects.svg", projects(repos)); write("city.svg", city(*town))
-    write("mail.svg", contact("LET'S BUILD SOMETHING", "shoutingu@gmail.com"))
-    write("x.svg", contact("FOLLOW ALONG", "x.com/hycrish"))
+    write("tg.svg", contact("MESSAGE ME ON TELEGRAM", "@hycrish"))
+    write("x.svg", contact("FOLLOW ME ON X", "@hycrish"))
     print("cards written")
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-<img src="assets/header.svg" width="100%" alt="Hi, I'm Crish, app developer" />
+<img src="assets/header.svg" width="100%" alt="Hi, I'm Crish, developer and ethical hacker" />
 
 <img src="assets/about.svg" width="100%" alt="About" />
 
@@ -11,6 +11,6 @@
 <img src="assets/snake-red.svg" width="100%" alt="Contribution snake" />
 
 <p align="center">
-<a href="mailto:shoutingu@gmail.com"><img src="assets/mail.svg" width="49%" alt="Email me" /></a>
 <a href="https://x.com/hycrish"><img src="assets/x.svg" width="49%" alt="Follow me on X" /></a>
+<a href="https://t.me/hycrish"><img src="assets/tg.svg" width="49%" alt="Message me on Telegram" /></a>
 </p>
