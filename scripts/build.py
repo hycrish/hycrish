@@ -259,6 +259,8 @@ def frame_snake():
     if not os.path.exists(f): return
     s = open(f).read()
     s = s.replace("#1a0a0c", "#222225").replace("--ce:1a0a0c", "--ce:222225").replace("--c0:1a0a0c", "--c0:222225")
+    # the snake action writes hex colours without "#", which browsers paint as black
+    s = re.sub(r"(--c\w*:)([0-9a-fA-F]{6})(?=[;}])", r"\1#\2", s)
     s = re.sub(r'<rect data-frame="1"[^>]*/>', "", s)
     m = re.search(r'viewBox="(-?\d+) (-?\d+) (\d+) (\d+)"', s)
     x, y, w, h = m.groups()
