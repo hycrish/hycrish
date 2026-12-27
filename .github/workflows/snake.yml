@@ -22,9 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Stats, streak and projects cards
+      - name: Draw the cards
         continue-on-error: true
-        run: python3 scripts/gen_stats.py "${{ github.repository_owner }}" assets
+        run: python3 scripts/build.py "${{ github.repository_owner }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -34,7 +34,10 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            assets/snake-red.svg?color_snake=ff2d3d&color_dots=1a0a0c,5c1a22,8f2430,c02a3a,ff2d3d
+            assets/snake-red.svg?color_snake=ff2d3d&color_dots=222225,5c1a22,8f2430,c02a3a,ff2d3d
+
+      - name: Frame the snake
+        run: python3 scripts/build.py --frame-snake
 
       - name: Save the new cards into the repo
         run: |
